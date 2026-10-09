@@ -1,0 +1,19 @@
+name: Component checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore pinned robotcyb-core
+        run: |
+          git clone https://github.com/c1cad4/robotcyb-core.git ../robotcyb-core
+          git -C ../robotcyb-core checkout --detach 8d88584b886f1f97d81a033e79703398cc6ec650
+      - uses: dtolnay/rust-toolchain@1.99.0
+        with:
+          components: rustfmt
+      - run: cargo fmt --check
+      - run: cargo test --locked -j 4
+      - run: cargo check --locked --examples -j 4
