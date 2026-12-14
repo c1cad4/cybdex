@@ -1,26 +1,16 @@
+[**◈ C1CAD4**](https://github.com/c1cad4)　/　`MARKETS`　/　`RUST`
+
 # cybdex
 
-> Данные рынков Solana: поиск пар и свечи, без исполнения обменов.
+**Search Solana pairs and read candle data.**
 
-[![CI](https://github.com/c1cad4/cybdex/actions/workflows/ci.yml/badge.svg)](https://github.com/c1cad4/cybdex/actions/workflows/ci.yml)
+Pass a token symbol or mint after `--`. `CybDexRuntime` returns events for the caller to poll. The lookup needs network access and has no trading step.
 
-[Карта экосистемы](https://github.com/c1cad4/cybOS) · [Архитектура](docs/ECOSYSTEM.md) · [Интеграция в cybOS](https://github.com/c1cad4/CybOS-demo)
-
-## Назначение
-
-Данные рынков Solana: поиск пар и свечи, без исполнения обменов. Этот репозиторий владеет своей областью; приложение и его UI остаются в `CybOS-demo`.
-
-## Начать работу
-
-Репозитории размещаются рядом в одной рабочей папке. Для полного окружения используйте `cybOS/tools/bootstrap.py` и `cybLaunch/launcher.py`; точные ревизии публикуются в lock-файлах интегратора.
-
-```bash
-cd cybdex
-cargo test --locked -j 4
+```sh
+cargo test --locked
+cargo run --locked --example demo -- SOL
 ```
 
-## Структура
+---
 
-- `src/` — публичная библиотека и её тесты.
-- `Cargo.lock` — воспроизводимые зависимости.
-- `docs/ECOSYSTEM.md` — границы компонента и связи.
+[Demo](examples/demo.rs) · [Source](src/) · [Integration](docs/ECOSYSTEM.md)
